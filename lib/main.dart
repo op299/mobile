@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pbl/routes.dart';
+import 'package:mobile/routes.dart';
 
 void main() {
   runApp(const MyApp());

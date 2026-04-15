@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:pbl/models/quiz_question.dart';
-import 'package:pbl/data/mock_quiz_data.dart';
+import 'package:mobile/models/quiz_question.dart';
+import 'package:mobile/data/mock_quiz_data.dart';
 
 class QuizPage extends StatefulWidget {
   const QuizPage({super.key});
@@ -19,9 +19,7 @@ class _QuizPageState extends State<QuizPage> {
   @override
   void initState() {
     super.initState();
-    // Lấy dữ liệu và xáo trộn danh sách câu hỏi
     _quizQuestions = List.from(MockData.questions)..shuffle();
-    // Trộn đáp án của câu hỏi đầu tiên
     _quizQuestions[_currentIndex].shuffleOptions();
   }
 
@@ -36,15 +34,13 @@ class _QuizPageState extends State<QuizPage> {
       }
     });
 
-    // Chờ 1.2 giây rồi qua câu tiếp theo
     Future.delayed(const Duration(milliseconds: 1200), () {
       if (_currentIndex < _quizQuestions.length - 1) {
         setState(() {
           _currentIndex++;
           _isAnswered = false;
           _selectedAnswer = "";
-          _quizQuestions[_currentIndex]
-              .shuffleOptions(); // Trộn đáp án câu tiếp theo
+          _quizQuestions[_currentIndex].shuffleOptions();
         });
       } else {
         _showResultDialog();
@@ -79,8 +75,8 @@ class _QuizPageState extends State<QuizPage> {
           Center(
             child: TextButton(
               onPressed: () {
-                Navigator.pop(context); // Đóng dialog
-                Navigator.pop(context); // Quay lại Dashboard
+                Navigator.pop(context);
+                Navigator.pop(context);
               },
               child: const Text(
                 "Về trang chủ",
@@ -110,7 +106,6 @@ class _QuizPageState extends State<QuizPage> {
       ),
       body: Column(
         children: [
-          // Progress bar
           LinearProgressIndicator(
             value: (_currentIndex + 1) / _quizQuestions.length,
             backgroundColor: Colors.grey[200],
@@ -123,7 +118,6 @@ class _QuizPageState extends State<QuizPage> {
               child: Column(
                 children: [
                   SizedBox(height: 40 * scale),
-                  // Hiển thị số câu hiện tại
                   Text(
                     "Câu ${_currentIndex + 1}/${_quizQuestions.length}",
                     style: TextStyle(
@@ -134,8 +128,6 @@ class _QuizPageState extends State<QuizPage> {
                   ),
 
                   SizedBox(height: 30 * scale),
-
-                  // Khung ảnh
                   Container(
                     width: 950 * scale,
                     height: 650 * scale,
@@ -165,17 +157,14 @@ class _QuizPageState extends State<QuizPage> {
                     "(${currentQuestion.classNameVn})",
                     style: TextStyle(fontSize: 35 * scale, color: Colors.grey),
                   ),
-
                   SizedBox(height: 50 * scale),
-
-                  // Danh sách nút đáp án
                   ...currentQuestion.options.map((option) {
                     Color btnColor = Colors.white;
                     if (_isAnswered) {
                       if (option == currentQuestion.correctAnswer) {
-                        btnColor = const Color(0xFFC8E6C9); // Xanh khi đúng
+                        btnColor = const Color(0xFFC8E6C9);
                       } else if (option == _selectedAnswer) {
-                        btnColor = const Color(0xFFFFCDD2); // Đỏ khi chọn sai
+                        btnColor = const Color(0xFFFFCDD2);
                       }
                     }
 

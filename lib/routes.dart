@@ -4,12 +4,7 @@ import 'pages/conversations.dart';
 import 'pages/dashboard.dart' show DashboardPage;
 import 'pages/grammar.dart';
 import 'pages/vocabulary.dart';
-import 'realtimewebsocket/presentation/pages/web_socket_page.dart';
-import 'package:pbl/pages/dashboard.dart';
-import 'package:pbl/pages/quiz_page.dart';
-import 'package:pbl/pages/vocabulary.dart';
-import 'package:pbl/pages/grammar.dart';
-import 'package:pbl/pages/conversations.dart';
+import 'pages/quiz_page.dart';
 
 class AppRoutes {
   static const String dashboard = '/';
@@ -26,9 +21,7 @@ class AppRoutes {
       vocabulary: (context) => const VocabularyPage1(),
       grammar: (context) => const GrammarPage(),
 
-      conversations: (context) => const ConversationsPage(),
-      webSocket: (context) => WebSocketPage(),
-      
+      conversations: (context) => const ConversationsPage(),      
       quiz: (context) => const QuizPage(),
     };
   }

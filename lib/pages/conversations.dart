@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:pbl/widgets/vocabulary_card.dart';
-import 'package:pbl/widgets/bottom_navigation.dart';
-import 'package:pbl/routes.dart';
-import 'package:pbl/models/vocabulary_category.dart';
+import 'package:mobile/widgets/vocabulary_card.dart';
+import 'package:mobile/widgets/bottom_navigation.dart';
+import 'package:mobile/routes.dart';
+import 'package:mobile/models/vocabulary_category.dart';
 
 class ConversationsPage extends StatelessWidget {
   const ConversationsPage({super.key});

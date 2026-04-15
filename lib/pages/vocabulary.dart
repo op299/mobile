@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:pbl/widgets/vocabulary_card.dart';
-import 'package:pbl/widgets/bottom_navigation.dart';
-import 'package:pbl/routes.dart';
-
+import 'package:mobile/widgets/vocabulary_card.dart';
+import 'package:mobile/widgets/bottom_navigation.dart';
+import 'package:mobile/routes.dart';
 
 class VocabularyPage1 extends StatelessWidget {
   const VocabularyPage1({super.key});
@@ -59,7 +58,6 @@ class VocabularyPage1 extends StatelessWidget {
                 ),
               ),
             ),
-            // Grid of vocabulary cards with scroll
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(

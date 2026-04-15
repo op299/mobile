@@ -1,4 +1,5 @@
-import 'package:pbl/models/quiz_question.dart';
+
+import 'package:mobile/models/quiz_question.dart';
 
 class MockData {
   static List<QuizQuestion> questions = [
